@@ -37,7 +37,7 @@ I tested it in Developer Mode.
 Thank you!
 ```
 
-The app name is 11 characters (the limit is 20). The description is 145 characters (the limit is 150).
+The app name is 11 characters (the limit is 20). The description is 137 characters (the limit is 150).
 
 ## After publishing
 
