@@ -275,3 +275,52 @@ body.minimized .timer {
   font-size: 20px;
   margin: 0;
 }
+
+/* Compact layout so everything fits in Free4Talk's app area. */
+main {
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.topic-card .topic {
+  margin: 8px 0 10px;
+  min-height: 0;
+}
+
+.filters {
+  margin-top: 10px;
+}
+
+.speaker {
+  margin: 6px 0 8px;
+}
+
+.timer {
+  font-size: 34px;
+  margin: 2px 0 4px;
+}
+
+.bar {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 640px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+  .status,
+  .topic-card,
+  .footer {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-height: 560px) {
+  .card {
+    padding: 10px 12px;
+  }
+  .topic {
+    font-size: 18px;
+  }
+}
