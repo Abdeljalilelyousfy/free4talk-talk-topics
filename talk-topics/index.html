@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talk Topics</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="status" class="status" hidden></div>
+
+      <section class="card topic-card">
+        <div class="topic-meta">
+          <span id="topicCategory" class="chip">…</span>
+          <span id="topicLevel" class="chip chip-level">…</span>
+        </div>
+        <p id="topic" class="topic" aria-live="polite">Connecting…</p>
+        <div class="row">
+          <button id="nextTopic" class="btn btn-primary" type="button">🎲 Next topic</button>
+        </div>
+        <div class="filters">
+          <label>
+            <span>Category</span>
+            <select id="category"></select>
+          </label>
+          <label>
+            <span>Level</span>
+            <select id="level">
+              <option value="all">All levels</option>
+              <option value="1">Easy</option>
+              <option value="2">Medium</option>
+              <option value="3">Hard</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card speaker-card">
+        <div class="section-title">Who speaks?</div>
+        <div id="speaker" class="speaker">
+          <span class="muted">Nobody picked yet</span>
+        </div>
+        <div class="row">
+          <button id="pickSpeaker" class="btn" type="button">👤 Pick a speaker</button>
+        </div>
+      </section>
+
+      <section class="card timer-card">
+        <div class="timer-head">
+          <div class="section-title">Speaking timer</div>
+          <select id="duration" aria-label="Timer length">
+            <option value="30">30 s</option>
+            <option value="60">1 min</option>
+            <option value="90">1 min 30</option>
+            <option value="120">2 min</option>
+            <option value="180">3 min</option>
+          </select>
+        </div>
+        <div id="timer" class="timer">1:00</div>
+        <div class="bar"><div id="timerBar" class="bar-fill"></div></div>
+        <div class="row">
+          <button id="timerToggle" class="btn" type="button">▶ Start</button>
+          <button id="timerReset" class="btn" type="button">↺ Reset</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="people" class="muted"></span>
+        <span class="footer-actions">
+          <button id="lock" class="btn btn-small" type="button" hidden>🔓 Everyone can control</button>
+          <button id="sound" class="btn btn-small" type="button" title="Sound when the timer ends">🔔 Sound on</button>
+        </span>
+      </footer>
+    </main>
+
+    <script src="./topics.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html, body { margin: 0; background: transparent; font-family: system-ui, sans-serif; overflow: hidden; }
+      .avatar { width: 100%; height: 100vh; border-radius: 50%; background: #8aa0ff; color: #fff;
+        display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <script>
+      // Local stand-in for Free4Talk's profile renderer (dev only).
+      const q = new URLSearchParams(location.search);
+      const id = q.get('id') || '?';
+      const el = document.createElement('div');
+      if (q.get('type') === 'avatar') {
+        el.className = 'avatar';
+        el.textContent = id.toUpperCase();
+      } else {
+        el.textContent = 'Person ' + id;
+        ['fontSize', 'fontWeight', 'color'].forEach((k) => q.get(k) && (el.style[k] = q.get(k)));
+      }
+      document.body.append(el);
+    </script>
+  </body>
+</html>
